@@ -1,0 +1,28 @@
+name: load site files
+on:
+  push:
+    branches: [main]
+permissions:
+  contents: write
+jobs:
+  load:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: copy the public site files once
+        env:
+          TOKEN: ${{ github.token }}
+        run: |
+          set -eu
+          git clone -q --depth 1 https://github.com/ItoTokuharu/ItoTokuharu.github.io.git src
+          git clone -q "https://x-access-token:${TOKEN}@github.com/${GITHUB_REPOSITORY}.git" dst
+          if [ -f dst/index.html ]; then echo "already loaded"; exit 0; fi
+          mail=$(git -C src log -1 --format=%ae)
+          case "$mail" in *@users.noreply.github.com) ;; *) echo "not a noreply address"; exit 1;; esac
+          tar -C src --exclude=./.git -cf - . | tar -C dst -xf -
+          cd dst
+          git rm -rq .github
+          git add -A
+          git -c user.name=ItoTokuharu -c user.email="$mail" commit -q -m "Add site files"
+          git push -q origin HEAD:main
+          git ls-files | wc -l
