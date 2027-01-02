@@ -313,7 +313,7 @@ form.contact button{grid-column:1/-1;border:none;border-radius:999px;padding:14p
    </div>
   </details>
   <button type="submit">送信する</button>
-  <p class="form-note" id="form-note" role="status" aria-live="polite">送信後、自動返信メールが届きます。</p>
+  <p class="form-note" id="form-note" role="status" aria-live="polite">送信が終わると、この欄に完了の表示が出ます。</p>
  </form>
 </section>
 <div class="mini-player" id="mini-player" role="region" aria-label="ミニプレイヤー" hidden>
@@ -545,11 +545,11 @@ document.getElementById('contact-form').addEventListener('submit',async e=>{
     if(!response.ok)throw new Error('HTTP '+response.status);
     const result=await response.json();
     if(!result || (result.success!==true && result.ok!==true) || result.success===false || result.ok===false || result.error)throw new Error('Unconfirmed submission');
-    track('inquiry_submit');note.dataset.state='success';note.textContent='送信が完了しました。自動返信メールをご確認ください。';
+    track('inquiry_submit');note.dataset.state='success';note.textContent='送信が完了しました。内容を確認のうえ、ご入力のメールアドレスへご連絡します。';
     f.reset();
   }catch(error){
     note.dataset.state='error';
-    note.textContent=error.name==='AbortError'?'送信結果を確認できませんでした。自動返信メールをご確認のうえ、届いていなければ再度お試しください。':'送信完了を確認できませんでした。入力内容は保持されています。自動返信メールをご確認のうえ、届いていなければ再度お試しください。';
+    note.textContent=error.name==='AbortError'?'送信結果を確認できませんでした。入力内容は保持されています。そのままもう一度送信してください。':'送信完了を確認できませんでした。入力内容は保持されています。時間をおいて、もう一度送信してください。';
   }finally{
     clearTimeout(timer);submit.disabled=false;submit.textContent='送信する';f.removeAttribute('aria-busy');
   }
