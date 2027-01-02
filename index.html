@@ -5,7 +5,7 @@
 <title>伊藤徳栄 Tokuharu ITO — Voice Samples</title>
 <meta name="robots" content="noindex,nofollow">
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-V8MN8M5QC3"></script>
-<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-V8MN8M5QC3');</script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-V8MN8M5QC3',{allow_google_signals:false,allow_ad_personalization_signals:false});</script>
 
 <meta name="description" content="ナレーター伊藤徳栄のボイスサンプル試聴ページ（試作）">
 <style>
@@ -312,6 +312,7 @@ form.contact button{grid-column:1/-1;border:none;border-radius:999px;padding:14p
     <label>原稿<select name="script"><option>未定</option><option>原稿あり</option><option>原稿なし・相談したい</option></select></label>
    </div>
   </details>
+  <p class="form-privacy">ご入力の内容は、お返事やご依頼の対応と、その記録に使います。詳しくは<a href="privacy.html" target="_blank" rel="noopener" aria-label="プライバシーポリシー（新しいタブで開きます）">プライバシーポリシー</a>をご覧ください。</p>
   <button type="submit">送信する</button>
   <p class="form-note" id="form-note" role="status" aria-live="polite">送信が終わると、この欄に完了の表示が出ます。</p>
  </form>
@@ -356,6 +357,7 @@ form.contact button{grid-column:1/-1;border:none;border-radius:999px;padding:14p
 </div>
 </div>
 
+<footer class="site-footer"><a href="privacy.html" target="_blank" rel="noopener" aria-label="プライバシーポリシー（新しいタブで開きます）">プライバシーポリシー</a></footer>
 </div>
 <audio id="audio" preload="metadata"></audio>
 <script src="samples.js"></script>
@@ -808,6 +810,15 @@ form.contact textarea{max-height:none;font-family:inherit;line-height:1.5}
  .contact-extra{padding:8px 12px}
  form.contact button{min-height:44px;padding:11px}
 }
+</style>
+
+<style id="privacy-links">
+.site-footer{order:4;flex:none;text-align:center;font-size:.72rem;line-height:1.4;padding-top:6px}
+.site-footer a,.form-privacy a{text-underline-offset:3px}
+.site-footer a{position:relative;color:var(--muted)}
+.site-footer a:after{content:"";position:absolute;inset:-10px -14px}
+.form-privacy{grid-column:1/-1;margin:0;font-size:.8rem;line-height:1.7;color:#dfe7ec}
+@media(max-width:860px){.site-footer{padding-top:0;margin-top:-2px}}
 </style>
 
 <!-- Widget: provider marks via Simple Icons (official path data) -->
